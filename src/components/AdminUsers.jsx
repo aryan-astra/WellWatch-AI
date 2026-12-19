@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { Plus, X, KeyRound, ToggleLeft, ToggleRight } from "lucide-react";
-import { api, clearSession } from "../api";
+import { api } from "../api";
 import { AdminSidebar } from "./AdminDashboard";
 
 const ROLES = ["employee", "manager", "admin"];
 
 export default function AdminUsers() {
-  const navigate = useNavigate();
   const [users, setUsers] = useState([]);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -20,10 +18,9 @@ export default function AdminUsers() {
 
   function flash(msg) { setNotice(msg); setTimeout(() => setNotice(""), 3000); }
 
-  useEffect(() => { load(); }, []);
-  function load() {
+  useEffect(() => {
     api.adminUsers().then(setUsers).catch((e) => setError(e.message));
-  }
+  }, []);
 
   async function handleCreate(e) {
     e.preventDefault(); setError(""); setCreating(true);
